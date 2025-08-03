@@ -1,18 +1,17 @@
 plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.android")
-    id("kotlin-parcelize")
-
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.jetbrains.kotlin.android)
 }
+
 
 android {
     namespace = BuildConfig.namespace
-    compileSdk = 33
+    compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
         applicationId = BuildConfig.packageName
-        minSdk = BuildConfig.minSdkVersion
-        targetSdk = BuildConfig.targetSdkVersion
+        minSdk = libs.versions.minSdk.get().toInt()
+        targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = BuildConfig.versionCode
         versionName = BuildConfig.versionName
     }
@@ -24,46 +23,39 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions {
-        jvmTarget = "1.8"
+        jvmTarget = libs.versions.jvmTarget.get()
     }
+
 
     buildFeatures {
+        compose = true
         buildConfig = true
-        aidl = true
-        viewBinding = true
     }
 
-    packaging {
-        jniLibs {
-            useLegacyPackaging = true
-        }
+    composeOptions {
+        kotlinCompilerExtensionVersion = "1.5.1"
     }
-    packagingOptions {
-        jniLibs {
-            useLegacyPackaging = true
-        }
-    }
-
     packaging {
-        jniLibs {
-            useLegacyPackaging = true
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
 }
 
 dependencies {
-    compileOnly(Xposed.API)
-    implementation(DexKit.dexkit)
-    implementation(AndroidX.core)
-    implementation(AndroidX.appcompat)
-    implementation(AndroidX.constraintLayout)
-    implementation(Material.material)
-    implementation(LibSu.core)
-    implementation(LibSu.service)
-    implementation(LibSu.io)
-    implementation(LibSu.nio)
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.activity.compose)
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.ui)
+    implementation(libs.androidx.ui.graphics)
+    implementation(libs.androidx.ui.tooling.preview)
+    implementation(libs.androidx.material3)
+
+    compileOnly(libs.xposed)
+    implementation(projects.base)
 }

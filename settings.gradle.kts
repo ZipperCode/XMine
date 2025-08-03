@@ -1,10 +1,19 @@
+enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
+
 pluginManagement {
     repositories {
-        google()
+        google {
+            content {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
         mavenCentral()
         gradlePluginPortal()
         maven(url = "https://jitpack.io")
         maven(url = "https://oss.sonatype.org/content/repositories/snapshots")
+        maven(url = "https://api.xposed.info/")
     }
 }
 dependencyResolutionManagement {
@@ -20,4 +29,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "XMine"
 include(":app")
- 
+include(":base")

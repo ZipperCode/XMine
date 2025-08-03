@@ -1,9 +1,8 @@
 package com.xposed.xmine
 
-import android.os.Handler
-import android.os.Looper
-import com.xposed.xmine.utils.runCatch
+import com.zipper.xposed.base.runCatch
 import de.robv.android.xposed.callbacks.XC_LoadPackage.LoadPackageParam
+import timber.log.Timber
 
 /**
  *
@@ -11,10 +10,6 @@ import de.robv.android.xposed.callbacks.XC_LoadPackage.LoadPackageParam
  * @date 2023/10/17
  */
 object XRuntime {
-
-    const val pluginPackage = "com.xposed.xmine"
-
-    var apkPath: String = ""
 
     var classLoader: ClassLoader = ClassLoader.getSystemClassLoader()
         internal set
@@ -32,14 +27,11 @@ object XRuntime {
 
     val isModule: Boolean get() = packageName == BuildConfig.APPLICATION_ID
 
-    val mainHandler: Handler by lazy {
-        Handler(Looper.getMainLooper())
-    }
-
     fun init(loadPackageParam: LoadPackageParam): Boolean {
         if (inHooked) {
             return false
         }
+        Timber.plant(Timber.DebugTree())
         packageName = loadPackageParam.packageName
         processName = loadPackageParam.processName
         classLoader = loadPackageParam.classLoader
@@ -57,8 +49,5 @@ object XRuntime {
 
         // throw null point
         return res!!
-    }
-
-    fun loadDexKit() {
     }
 }
